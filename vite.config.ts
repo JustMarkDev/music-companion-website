@@ -6,10 +6,16 @@ const preloadCriticalAssets = {
   transformIndexHtml(_html: string, ctx: { bundle?: Record<string, unknown> }) {
     return Object.keys(ctx.bundle ?? {}).flatMap((file) => {
       const font = /(nunito|source-sans-3)-latin-wght-normal.*\.woff2$/.test(file);
-      if (!font && !/wallpaper.*\.webp$/.test(file)) return [];
+      const wallpaper = /wallpaper-(mobile|wide)-[^/]*\.webp$/.exec(file)?.[1];
+      if (!font && !wallpaper) return [];
       const attrs = font
         ? { as: "font", type: "font/woff2", crossorigin: "" }
-        : { as: "image", type: "image/webp" };
+        : {
+            as: "image",
+            type: "image/webp",
+            // Each viewport preloads only the size the media query will use.
+            media: wallpaper === "mobile" ? "(max-width: 800px)" : "(min-width: 801px)",
+          };
       return [
         {
           tag: "link",
