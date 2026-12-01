@@ -10,7 +10,6 @@ import {
   siVlcmediaplayer,
   siYoutubemusic,
 } from "simple-icons";
-import wallpaper from "./assets/wallpaper.webp";
 import { mountDemo, setAppVersion } from "./demo";
 import { lang, t } from "./i18n";
 import { brandIcon, icons } from "./icons";
@@ -73,8 +72,9 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
       </div>
     </section>
 
-    <section class="demo-section" aria-label="${t.demoLabel}">
-      <div class="demo-stage" id="demo" style="background-image: url(${wallpaper})"></div>
+    <section class="demo-section" aria-labelledby="demo-heading">
+      <h2 class="visually-hidden" id="demo-heading">${t.demoLabel}</h2>
+      <div class="demo-stage" id="demo"></div>
       <p class="demo-caption">${t.demoCaption}</p>
     </section>
 
@@ -153,8 +153,11 @@ document.querySelectorAll(".reveal").forEach((section) => revealer.observe(secti
 
 // Nothing here is needed to paint, so it waits for the browser to be idle.
 const idle = window.requestIdleCallback ?? ((callback: () => void) => setTimeout(callback, 1));
+const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 idle(() => {
   loadRelease().catch(() => {});
+  // Vercel serves these on the deployed site only; locally they are 404s in the console.
+  if (local) return;
   void import("@vercel/analytics").then((m) => m.inject());
   void import("@vercel/speed-insights").then((m) => m.injectSpeedInsights());
 });

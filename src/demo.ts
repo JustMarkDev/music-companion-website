@@ -68,7 +68,8 @@ const settings = {
 };
 
 let trackIndex = 0;
-let time = 0;
+// Start on the first line so the overlay has an active lyric in its first paint.
+let time = tracks[0].lines[0].at;
 let aiSynced = false;
 let syncTimer = 0;
 let playing = true;
