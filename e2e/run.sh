@@ -34,8 +34,14 @@ cleanup() {
     ardia browse --session "$SESSION" close >/dev/null 2>&1 || true
   fi
   if [ -n "$SERVER_PID" ]; then
+    # `bun run dev` forks `vp dev` -> `node vite`; kill descendants first,
+    # then the wrapper, and finally anything still listening on the port.
+    pkill -TERM -P "$SERVER_PID" 2>/dev/null || true
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
+  fi
+  if [ "$MANAGE_SERVER" = 1 ] && command -v lsof >/dev/null 2>&1; then
+    lsof -ti tcp:"$PORT" 2>/dev/null | xargs kill 2>/dev/null || true
   fi
   if [ -n "$SERVER_LOG" ]; then
     rm -f "$SERVER_LOG"
