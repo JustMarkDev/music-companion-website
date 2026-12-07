@@ -9,6 +9,7 @@
     "typecheck": "bun check --no-script",
     "build": "tsc && vp build",
     "preview": "vp preview",
+    "test:e2e": "sh e2e/run.sh",
     "prepare": "vp config"
   },
   "dependencies": {
