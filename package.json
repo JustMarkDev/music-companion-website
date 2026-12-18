@@ -14,17 +14,17 @@
     "prepare": "vp config"
   },
   "dependencies": {
-    "@fontsource-variable/nunito": "^5.3.0",
-    "@fontsource-variable/source-sans-3": "^5.3.1",
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@fontsource-variable/source-sans-3": "^5.3.2",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
-    "simple-icons": "^16.39.0"
+    "simple-icons": "^16.40.0"
   },
   "devDependencies": {
-    "tla": "0.0.22",
+    "tla": "3.0.0",
     "typescript": "~6.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
-    "vite-plus": "1.9.0"
+    "vite-plus": "1.10.0"
   },
   "overrides": {
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
