@@ -10,6 +10,7 @@
     "build": "tsc && vp build",
     "preview": "vp preview",
     "test:e2e": "sh e2e/run.sh",
+    "formal": "tla \"verification/tla/*.tla.ts\" -noTE",
     "prepare": "vp config",
     "test:tear": "vp test run src/hotkeys.test.ts"
   },
@@ -17,17 +18,18 @@
     "@fontsource-variable/nunito": "^5.3.0",
     "@fontsource-variable/source-sans-3": "^5.3.1",
     "@vercel/analytics": "^2.0.1",
-    "@vercel/speed-insights": "^2.0.0",
-    "simple-icons": "^16.36.0"
+    "@vercel/speed-insights": "^2.1.1",
+    "simple-icons": "^16.39.0"
   },
   "devDependencies": {
     "@anomaly/tear": "^0.3.1",
+    "tla": "0.0.22",
     "typescript": "~6.0.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.5.0",
-    "vite-plus": "1.5.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "vite-plus": "1.9.0"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@1.5.0"
+    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0"
   },
   "devEngines": {
     "packageManager": {
@@ -35,5 +37,8 @@
       "version": "1.4.4",
       "onFail": "download"
     }
+  },
+  "patchedDependencies": {
+    "tla@0.0.22": "patches/tla@0.0.22.patch"
   }
 }
