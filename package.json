@@ -11,7 +11,8 @@
     "preview": "vp preview",
     "test:e2e": "sh e2e/run.sh",
     "formal": "tla \"verification/tla/*.tla.ts\" -noTE",
-    "prepare": "vp config"
+    "prepare": "vp config",
+    "test:tear": "vp test run src/hotkeys.test.ts"
   },
   "dependencies": {
     "@fontsource-variable/nunito": "^5.3.0",
@@ -21,6 +22,7 @@
     "simple-icons": "^16.39.0"
   },
   "devDependencies": {
+    "@anomaly/tear": "^0.3.1",
     "tla": "0.0.22",
     "typescript": "~6.0.2",
     "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
