@@ -30,6 +30,12 @@ release. Add a tool name to select part of the graph. For example, run
 
 <!--VITE PLUS END-->
 
+## Checks
+
+- `vp install` after pulling changes.
+- `vp check --fix` formats, lints and applies safe fixes.
+- Before finishing run `vpr check` and `vpr build`.
+
 ## Commenti
 
 Non aggiungere commenti nel codice. Niente commenti esplicativi, TODO o note inline; lascia solo direttive tecniche indispensabili già presenti.

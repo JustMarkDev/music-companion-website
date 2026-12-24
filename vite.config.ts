@@ -26,6 +26,9 @@ const preloadCriticalAssets = {
 };
 
 export default defineConfig({
+  css: {
+    transformer: "lightningcss",
+  },
   plugins: [preloadCriticalAssets],
   staged: {
     "*": "vp check --fix",
