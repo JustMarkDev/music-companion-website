@@ -1,20 +1,11 @@
 import type { Lang } from "./i18n";
 
-/**
- * The demo's playlist. Each song shows off one feature: the page's own language timed word
- * by word, romanization, AI word sync, and translation. The lyrics are original, written for
- * this page.
- */
-
 export type Line = {
-  /** Seconds from the start of the track. */
   at: number;
   text: string;
   roman?: string;
   translation?: string;
-  /** Background vocals, shown smaller under the line. */
   background?: string;
-  /** Sung by the second voice of a duet, so it sits on the right. */
   second?: boolean;
 };
 
@@ -22,7 +13,6 @@ export type Track = {
   title: string;
   artist: string;
   duration: number;
-  /** lrc.red times every word of some songs; the rest are line-timed until AI sync runs. */
   wordTimed: boolean;
   lines: Line[];
 };
@@ -78,7 +68,6 @@ const ROMANIZED: Track = {
   ],
 };
 
-/** Line-timed until "Sync words with AI" is on, in the page's language. */
 const LINE_TIMED: Record<Lang, Track> = {
   en: {
     title: "Paper Planes",
@@ -110,7 +99,6 @@ const LINE_TIMED: Record<Lang, Track> = {
   },
 };
 
-/** A Spanish song with its translation into the page's language. */
 const TRANSLATED = {
   title: "Sal de mar",
   artist: "Inés Calvo",

@@ -9,13 +9,6 @@ import { lang, t } from "./i18n";
 import { icons } from "./icons";
 import { playlist, type Line } from "./songs";
 
-/**
- * A working copy of the app's overlay and settings window. The markup and styles are
- * ported from music-companion's src/main.ts and src/styles.css; only the native parts
- * (window glass, media session, global shortcuts) are imitated in the browser. The
- * overlay is pinned at the app's minimum window size, 220 × 110.
- */
-
 type Material = "acrylic" | "mica";
 
 const AI_SYNC_DELAY_MS = 1800;
@@ -30,10 +23,8 @@ const ACCENT_PRESETS = [
   "#F6F0E8",
   "#5C5566",
 ];
-// The wheel's rim is a quarter white, so dragging tops out at 75% saturation.
 const WHEEL_MAX_SATURATION = 0.75;
 
-/** Small pictures at each end of a slider that show what moving it does. */
 const SLIDER_ENDS = {
   opacity: [
     `<svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/></svg>`,
@@ -68,7 +59,6 @@ const settings = {
 };
 
 let trackIndex = 0;
-// Start on the first line so the overlay has an active lyric in its first paint.
 let time = tracks[0].lines[0].at;
 let aiSynced = false;
 let syncTimer = 0;
@@ -90,11 +80,9 @@ export function mountDemo(host: HTMLElement) {
   applySettings();
   renderLyrics();
 
-  // The loop only runs while the demo is on screen, so the rest of the page costs nothing.
   let last = performance.now();
   let running = false;
   const frame = (now: number) => {
-    // A hidden tab pauses requestAnimationFrame, so cap the jump when it resumes.
     const delta = Math.min(0.1, (now - last) / 1000);
     last = now;
     if (playing) {
@@ -118,8 +106,6 @@ export function mountDemo(host: HTMLElement) {
 export function setAppVersion(version: string) {
   $("#app-version").textContent = `Music Companion ${version}`;
 }
-
-/* ---------- Markup ---------- */
 
 function markup() {
   const materials = t.materials[platform];
@@ -279,12 +265,9 @@ function keycaps(accelerator: string) {
     .join("");
 }
 
-/** The visible keycaps already say the combo; the label repeats it for screen readers. */
 function hotkeyLabel(action: HotkeyAction) {
   return `${t.recordHotkey(t.hotkeys[action][0])}: ${acceleratorKeys(hotkeys[action], platform).join(" + ")}`;
 }
-
-/* ---------- Settings ---------- */
 
 function bindSettings() {
   $(".settings-tabs").addEventListener("click", (event) => {
@@ -359,10 +342,8 @@ function bindSettings() {
     $("#word-sync-status").hidden = true;
     aiSynced = false;
     if (on) {
-      // AI sync only changes line-timed songs, so show one.
       const lineTimed = tracks.findIndex((track) => !track.wordTimed);
       if (trackIndex !== lineTimed) play(lineTimed, tracks[lineTimed].lines[0].at);
-      // The first sync of a song takes a while in the app; the demo keeps the wait short.
       $("#word-sync-status").hidden = false;
       syncTimer = window.setTimeout(() => {
         $("#word-sync-status").hidden = true;
@@ -378,7 +359,6 @@ function bindSettings() {
   bindHotkeys();
 }
 
-/** As in the app: click a shortcut, press the new combo, and it is saved on release. */
 function bindHotkeys() {
   document.querySelectorAll<HTMLButtonElement>("[data-hotkey]").forEach((input) => {
     const action = input.dataset.hotkey as HotkeyAction;
@@ -421,7 +401,6 @@ function bindHotkeys() {
         }
         return;
       }
-      // Tab is how the keyboard leaves; it must never become the shortcut.
       if (event.key === "Tab") {
         stop(false);
         return;
@@ -461,7 +440,6 @@ function bindHotkeys() {
     });
   });
 
-  // Pressing a shortcut anywhere on the page runs it, as it would anywhere on the desktop.
   document.addEventListener("keydown", (event) => {
     if ((event.target as Element).matches(".hex-input")) return;
     const accelerator = keyboardEventToAccelerator(event);
@@ -530,7 +508,6 @@ function setManualAccent(color: string) {
   renderAccent();
 }
 
-/** The accent also drives the rest of the page, so the whole site follows the picker. */
 function renderAccent() {
   const dynamic = settings.accentMode === "dynamic";
   const track = tracks[trackIndex];
@@ -547,7 +524,6 @@ function renderAccent() {
   document.querySelectorAll<HTMLElement>("[data-accent-preset]").forEach((candy) => {
     candy.classList.toggle("active", !dynamic && candy.dataset.accentPreset === accent);
   });
-  // Colours more saturated than the wheel offers still sit on its rim.
   const { hue, saturation } = hexToHsv(accent);
   const reach = Math.min(1, saturation / WHEEL_MAX_SATURATION) * 50;
   const angle = (hue * Math.PI) / 180;
@@ -557,16 +533,13 @@ function renderAccent() {
   handle.style.background = accent;
 }
 
-/* ---------- Overlay ---------- */
-
 function runHotkey(action: HotkeyAction) {
   const key = $(`[data-hotkey="${action}"]`);
   key.classList.remove("pressed");
-  void key.offsetWidth;
+  key.offsetWidth;
   key.classList.add("pressed");
 
   if (action === "pinned") {
-    // Unpinned, the app would show its title bar; the demo stays in its pinned look.
     const pinned = !$("#overlay").classList.toggle("unpinned");
     showToast(pinned ? t.toasts.pinned : t.toasts.unpinned);
   } else if (action === "playPause") {
@@ -579,11 +552,9 @@ function runHotkey(action: HotkeyAction) {
 
 function skip(direction: 1 | -1, announce = true) {
   play((trackIndex + direction + tracks.length) % tracks.length);
-  // Pinned, the overlay has no title bar, so the song's name comes up as a toast.
   if (announce) showToast(`${tracks[trackIndex].title} · ${tracks[trackIndex].artist}`, "note");
 }
 
-/** Lyrics settings need a song that has what they show, so the demo switches to one. */
 function showTrackWith(has: (line: Line) => boolean) {
   if (tracks[trackIndex].lines.some(has)) return;
   const index = tracks.findIndex((track) => track.lines.some(has));
@@ -650,7 +621,6 @@ function renderLyrics() {
   tick();
 }
 
-/** Spreads a line's words over its duration, weighted by length. */
 function words(text: string, line: Line, end: number, index: number) {
   const parts = text.split(" ");
   const total = parts.reduce((sum, part) => sum + part.length, 0);
@@ -691,8 +661,6 @@ function scrollToActive(smooth: boolean) {
   });
 }
 
-/* ---------- Colour helpers, as in the app ---------- */
-
 function hashHue(input: string) {
   let hash = 0;
   for (let index = 0; index < input.length; index += 1) {
@@ -731,7 +699,6 @@ function hexToHsv(hex: string) {
   return { hue: (hue * 60 + 360) % 360, saturation: max ? delta / max : 0 };
 }
 
-/** Dark text on light accents, light text on dark ones, so filled keys stay readable. */
 function readableTextOn(hex: string) {
   const [r, g, b] = hexChannels(hex);
   return 0.299 * r + 0.587 * g + 0.114 * b > 150 ? "#24120c" : "#fff8f0";

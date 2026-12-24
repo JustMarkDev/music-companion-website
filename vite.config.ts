@@ -1,6 +1,5 @@
 import { defineConfig } from "vite-plus";
 
-/** Fonts and the demo wallpaper are only discovered after the JS builds the page; preload them. */
 const preloadCriticalAssets = {
   name: "preload-critical-assets",
   transformIndexHtml(_html: string, ctx: { bundle?: Record<string, unknown> }) {
@@ -13,7 +12,6 @@ const preloadCriticalAssets = {
         : {
             as: "image",
             type: "image/webp",
-            // Each viewport preloads only the size the media query will use.
             media: wallpaper === "mobile" ? "(max-width: 800px)" : "(min-width: 801px)",
           };
       return [

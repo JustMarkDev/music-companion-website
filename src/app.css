@@ -1,8 +1,3 @@
-/* Ported from music-companion src/styles.css. Keep the two in step when the app's look changes.
-   Changes for the web: platform selectors are scoped to the demo, the overlay imitates the
-   native window glass with backdrop-filter, and the page gains a light palette. The app itself
-   is dark only, so the demo stage keeps the dark tokens in both modes. */
-
 :root,
 .demo-stage {
   color-scheme: dark;
@@ -16,7 +11,6 @@
   --key-side: #121015;
   --shadow: rgb(0 0 0 / 0.45);
   --well-shadow: inset 0 2px 4px rgb(0 0 0 / 0.5);
-  /* Accent as text: lifted towards the page's text colour so any accent stays readable. */
   --accent-ink: color-mix(in srgb, var(--accent) 70%, white);
 }
 
@@ -59,8 +53,6 @@ button {
   display: none !important;
 }
 
-/* ---------- Overlay, pinned ---------- */
-
 .overlay {
   --overlay-opacity: 0;
   --backdrop-blur: 20px;
@@ -78,11 +70,7 @@ button {
   font-family: var(--ui-font);
   letter-spacing: 0.01em;
   border-radius: 12px;
-  /* Pinned, the app drops this tint and keeps only the native glass. The demo keeps it so
-     the Background slider shows what it does. The second layer is the glass itself: even
-     Clear has a light frost, otherwise bright desktops wash the lyrics out. */
   background: linear-gradient(var(--surface), var(--surface)), hsla(220, 16%, 11%, 0.36);
-  /* The app gets this from Acrylic or Liquid Glass; a browser can only approximate it. */
   backdrop-filter: blur(var(--backdrop-blur));
   -webkit-user-select: none;
   user-select: none;
@@ -92,8 +80,6 @@ button {
   transition: box-shadow 200ms ease;
 }
 
-/* Mica and Regular glass are a heavier frost than Acrylic and Clear. The Background tint
-   still sits on top, so at 0% it is the glass alone. */
 .overlay.mica {
   background: linear-gradient(var(--surface), var(--surface)), hsla(220, 12%, 10%, 0.6);
   backdrop-filter: blur(calc(var(--backdrop-blur) + 16px)) saturate(1.2);
@@ -103,12 +89,10 @@ button {
   pointer-events: none;
 }
 
-/* Unpinned, the app shows its title bar; the demo only outlines the window. */
 .overlay.unpinned {
   box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, white);
 }
 
-/* Clear glass shows the desktop through it, so the text takes on the accent. */
 .overlay.accent-text .lyrics-list {
   --accent-text: color-mix(in srgb, var(--accent) 82%, white);
   --lyric-inactive: color-mix(in srgb, var(--accent-text) 72%, transparent);
@@ -134,11 +118,9 @@ button {
   font-family: var(--lyrics-font);
   -webkit-mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
   mask-image: linear-gradient(transparent, #000 12%, #000 88%, transparent);
-  /* The app scales with the window (vmin); here the overlay is the container. */
   font-size: calc(var(--lyric-size-scale) * clamp(0.95rem, 0.4rem + 2.2cqmin, 3.75rem));
 }
 
-/* Room above the first line and below the last, so every active line can scroll to the center. */
 .lyrics-list::before,
 .lyrics-list::after {
   display: block;
@@ -155,7 +137,6 @@ button {
   line-height: 1.28;
   text-align: center;
   overflow-wrap: anywhere;
-  /* A tight shadow keeps the words readable over a bright desktop, where the glass is pale. */
   text-shadow:
     0 1px 2px rgb(0 0 0 / 0.6),
     0 2px 14px rgb(0 0 0 / 0.45);
@@ -172,7 +153,6 @@ button {
   animation: line-arrive 220ms ease-out;
 }
 
-/* Word-timed lines fill each word left to right, with the glow as a filter on the line. */
 .lyric-line.word-synced.active {
   filter: drop-shadow(0 0 14px color-mix(in srgb, var(--accent) 55%, transparent));
 }
@@ -215,7 +195,6 @@ button {
   opacity: 0.82;
 }
 
-/* In a duet the lead singer's lines sit on the left and the other singer's on the right. */
 .lyric-line.voice-lead,
 .lyric-line.voice-second {
   max-width: 88%;
@@ -307,7 +286,6 @@ button {
     0 1px 16px rgba(0, 0, 0, 0.5);
 }
 
-/* On the overlay a toast is a small one-line pill, so it never covers the lyrics. */
 .toast {
   position: absolute;
   bottom: 8px;
@@ -347,8 +325,6 @@ button {
   stroke-width: 2;
 }
 
-/* ---------- Settings: tactile, chunky and a little bouncy ---------- */
-
 .settings-panel {
   display: flex;
   flex-direction: column;
@@ -387,7 +363,6 @@ button {
   line-height: 1.35;
 }
 
-/* Windows gets a title bar with its own caption buttons; macOS gets traffic lights. */
 .settings-titlebar {
   display: flex;
   flex: none;
@@ -478,7 +453,6 @@ button {
   padding: 6px 18px 4px;
 }
 
-/* The one 3D primitive: a chunky key that sinks when pressed. */
 .key {
   position: relative;
   display: inline-flex;
@@ -620,7 +594,6 @@ div.setting-row {
   font-size: 13px;
 }
 
-/* Sliders: a recessed groove, an accent fill and a cream bead. */
 .slider-row {
   display: grid;
   gap: 6px;
@@ -645,7 +618,6 @@ div.setting-row {
   border-radius: 99px;
 }
 
-/* Liquid Glass has no blur amount, so macOS leaves the frosting to the glass choice. */
 [data-platform="macos"] .slider-row:has(#blur-intensity) {
   display: none;
 }
@@ -752,7 +724,6 @@ input[type="range"]:active::-webkit-slider-thumb {
   transform: scale(1.18);
 }
 
-/* A switch whose knob squishes while it is held. */
 .switch {
   position: relative;
   flex: none;
@@ -800,7 +771,6 @@ input[type="range"]:active::-webkit-slider-thumb {
   left: calc(100% - 31px);
 }
 
-/* Accent: a colour wheel and candy presets. */
 .accent-card {
   justify-content: space-between;
 }
@@ -923,7 +893,6 @@ input[type="range"]:active::-webkit-slider-thumb {
   background: var(--ui-well);
 }
 
-/* Picture choices: you pick what it looks like, not what it is called. */
 .choices {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1025,7 +994,6 @@ input[type="range"]:active::-webkit-slider-thumb {
   background: var(--ui-well);
 }
 
-/* Shortcuts: each one is a row of keycaps. */
 .hotkey-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1056,7 +1024,6 @@ input[type="range"]:active::-webkit-slider-thumb {
   gap: 6px;
 }
 
-/* Bottom padding matches the keycaps' 3px side, so they centre on the label. */
 .hotkey-input {
   display: flex;
   gap: 6px;
@@ -1148,7 +1115,6 @@ input[type="range"]:active::-webkit-slider-thumb {
   transform: translateY(-1px);
 }
 
-/* Pressing the combo, or clicking it, sinks the keycaps one after another. */
 .hotkey-input.pressed kbd {
   animation: key-press 380ms var(--spring) both;
 }
@@ -1191,7 +1157,6 @@ input[type="range"]:active::-webkit-slider-thumb {
   outline-offset: 3px;
 }
 
-/* Narrow settings windows stack the columns and drop the tab icons. */
 @container (max-width: 600px) {
   .settings-grid,
   .hotkey-grid {
@@ -1238,13 +1203,11 @@ input[type="range"]:active::-webkit-slider-thumb {
     flex-wrap: wrap;
   }
 
-  /* Two picture choices side by side leave the descriptions a word per line. */
   .choices {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
-/* Below this width the four labels no longer fit on one header row. */
 @container (max-width: 305px) {
   .settings-tabs {
     flex-wrap: wrap;

@@ -1,8 +1,3 @@
-/**
- * Landing-page smoke test, run inside the page by `ardia browse eval --stdin`
- * (see e2e/run.sh). A failed check throws, so Ardia prints the reasons and
- * exits 1; a passing run returns the report below as JSON.
- */
 (() => {
   const REPO_URL = "https://github.com/JustMarkDev/music-companion";
   const RELEASES_URL = `${REPO_URL}/releases`;
@@ -18,7 +13,6 @@
   const href = (node) => node?.getAttribute("href") ?? "";
   const count = (selector) => document.querySelectorAll(selector).length;
 
-  // Landing page shell.
   check("served over http(s)", location.protocol === "http:" || location.protocol === "https:");
   check("title names Music Companion", document.title.includes("Music Companion"), document.title);
   check("exactly one h1", count("h1") === 1, String(count("h1")));
@@ -49,7 +43,6 @@
     footerLinks.join(", "),
   );
 
-  // Download affordance: a real link on Windows/macOS, a coming-soon label on Linux.
   const userAgent = navigator.userAgent;
   const platform = /android|iphone|ipad|ipod/i.test(userAgent)
     ? "windows"
@@ -87,9 +80,7 @@
       let absolute = null;
       try {
         absolute = new URL(url);
-      } catch {
-        // Reported by the next check.
-      }
+      } catch {}
 
       check(`${name} is absolute https`, absolute?.protocol === "https:", url);
       check(

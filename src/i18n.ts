@@ -1,7 +1,3 @@
-/**
- * Visitors in Italy get Italian, everyone else English. The time zone is the location
- * signal: it needs no request and no permission, and it is known before the first paint.
- */
 const ITALIAN_TIME_ZONES = ["Europe/Rome", "Europe/San_Marino", "Europe/Vatican"];
 
 export type Lang = "en" | "it";

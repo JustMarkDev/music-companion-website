@@ -1,13 +1,4 @@
 #!/bin/sh
-# End-to-end smoke test through the ardia CLI (macOS).
-#
-# Reuses a dev server already listening on the test port, or starts one, opens a
-# single background tab in a private Ardia browse session, runs
-# e2e/ardia/smoke.js there, then closes only that session's tab.
-#
-# Usage: bun run test:e2e
-#   E2E_PORT=5174    dev server port (default 5173)
-#   E2E_BASE_URL=…   test an already-running site instead of starting one
 set -eu
 
 ROOT=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
@@ -34,8 +25,6 @@ cleanup() {
     ardia browse --session "$SESSION" close >/dev/null 2>&1 || true
   fi
   if [ -n "$SERVER_PID" ]; then
-    # `bun run dev` forks `vp dev` -> `node vite`; kill descendants first,
-    # then the wrapper, and finally anything still listening on the port.
     pkill -TERM -P "$SERVER_PID" 2>/dev/null || true
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
@@ -107,7 +96,6 @@ echo "Opening $BASE_URL/ in Ardia (session $SESSION)"
 TAB_OPEN=1
 ardia browse --session "$SESSION" open "$BASE_URL/"
 
-# `open` resolves on load; this waits for the first render before asserting.
 ardia browse --session "$SESSION" wait --fn "Boolean(document.querySelector('main .hero h1'))" --timeout 15000
 
 echo "Running e2e/ardia/smoke.js"

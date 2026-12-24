@@ -20,7 +20,6 @@ const RELEASE_API = "https://api.github.com/repos/JustMarkDev/music-companion/re
 
 type OS = "windows" | "macos" | "linux";
 
-// Flip `ready` once a platform ships; the button then links straight to its file.
 const DOWNLOADS: Record<OS, { name: string; asset: RegExp; ready: boolean }> = {
   windows: { name: "Windows", asset: /_x64-setup\.exe$/, ready: true },
   macos: { name: "macOS", asset: /\.dmg$/, ready: true },
@@ -29,7 +28,6 @@ const DOWNLOADS: Record<OS, { name: string; asset: RegExp; ready: boolean }> = {
 
 const PLAYERS = [siSpotify, siApplemusic, siYoutubemusic, siSoundcloud, siTidal, siVlcmediaplayer];
 
-/** Phones and tablets cannot run it, so they get the Windows link to pass along. */
 function detectOS(userAgent = navigator.userAgent): OS {
   if (/android|iphone|ipad|ipod/i.test(userAgent)) return "windows";
   if (/mac os x|macintosh/i.test(userAgent)) return "macos";
@@ -116,8 +114,6 @@ document.querySelector<HTMLDivElement>("#app")!.innerHTML = `
 
 mountDemo(document.querySelector<HTMLElement>("#demo")!);
 
-// Until the API answers (or if it is rate limited) the button opens the release page.
-// Idle-time fetch, cached for the session so reloads and the 60/hour anonymous limit are free.
 type Release = { tag_name: string; assets: { name: string; browser_download_url: string }[] };
 
 function applyRelease(release: Release) {
@@ -151,12 +147,10 @@ const revealer = new IntersectionObserver(
 );
 document.querySelectorAll(".reveal").forEach((section) => revealer.observe(section));
 
-// Nothing here is needed to paint, so it waits for the browser to be idle.
 const idle = window.requestIdleCallback ?? ((callback: () => void) => setTimeout(callback, 1));
 const local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 idle(() => {
   loadRelease().catch(() => {});
-  // Vercel serves these on the deployed site only; locally they are 404s in the console.
   if (local) return;
   void import("@vercel/analytics").then((m) => m.inject());
   void import("@vercel/speed-insights").then((m) => m.injectSpeedInsights());

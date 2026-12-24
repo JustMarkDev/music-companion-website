@@ -8,7 +8,6 @@ updates:
       default-days: 7
     open-pull-requests-limit: 5
     ignore:
-      # astro check does not support TypeScript 7 yet.
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
     commit-message:

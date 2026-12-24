@@ -1,10 +1,6 @@
-/** Ported from music-companion src/hotkeys.ts and src/settings.ts. */
-
 export type Platform = "windows" | "macos";
 export type HotkeyAction = "pinned" | "playPause" | "next" | "previous";
 
-// macOS reserves Ctrl+Arrow for Mission Control, so the transport shortcuts add
-// Command. Super is the accelerator name the global-shortcut plugin expects.
 export const DEFAULT_HOTKEYS: Record<Platform, Record<HotkeyAction, string>> = {
   windows: {
     pinned: "Ctrl+Shift+KeyL",
@@ -22,7 +18,6 @@ export const DEFAULT_HOTKEYS: Record<Platform, Record<HotkeyAction, string>> = {
 
 type KeyboardShortcut = Pick<KeyboardEvent, "ctrlKey" | "shiftKey" | "altKey" | "metaKey" | "code">;
 
-/** Modifier order matches the accelerator grammar the global-shortcut plugin parses. */
 export function keyboardEventToAccelerator(event: KeyboardShortcut) {
   const parts: string[] = [];
   if (event.ctrlKey) parts.push("Ctrl");
@@ -42,7 +37,6 @@ const ARROWS: Record<string, string> = {
   ArrowDown: "↓",
 };
 
-/** One label per key, with Command first on macOS as in the app's keycaps. */
 export function acceleratorKeys(accelerator: string, platform: Platform) {
   const parts = accelerator
     .split("+")
