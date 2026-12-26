@@ -174,6 +174,7 @@ h1 {
   height: 680px;
   padding: 40px 48px;
   overflow: hidden;
+  color: var(--ui-text);
   background-color: #2a2530;
   background-image: url("./assets/wallpaper-wide.webp");
   background-position: center;
@@ -200,10 +201,6 @@ h1 {
   .demo-stage {
     background-image: url("./assets/wallpaper-mobile.webp");
   }
-}
-
-.demo-stage {
-  color: var(--ui-text);
 }
 
 .demo-stage .overlay {

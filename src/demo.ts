@@ -1,6 +1,7 @@
 import {
   acceleratorKeys,
   DEFAULT_HOTKEYS,
+  detectOS,
   keyboardEventToAccelerator,
   type HotkeyAction,
   type Platform,
@@ -41,7 +42,7 @@ const SLIDER_ENDS = {
   ],
 } as const;
 
-const platform: Platform = /mac os x|macintosh/i.test(navigator.userAgent) ? "macos" : "windows";
+const platform: Platform = detectOS() === "macos" ? "macos" : "windows";
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const tracks = playlist(lang);
 const hotkeys = { ...DEFAULT_HOTKEYS[platform] };
@@ -425,18 +426,9 @@ function bindHotkeys() {
       }
     });
     input.addEventListener("blur", () => stop(true));
-
-    render();
-  });
-
-  document.querySelectorAll<HTMLElement>("[data-hotkey-reset]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const action = button.dataset.hotkeyReset as HotkeyAction;
+    resetButton.addEventListener("click", () => {
       hotkeys[action] = DEFAULT_HOTKEYS[platform][action];
-      const input = $(`[data-hotkey="${action}"]`);
-      input.innerHTML = keycaps(hotkeys[action]);
-      input.setAttribute("aria-label", hotkeyLabel(action));
-      button.hidden = true;
+      render();
     });
   });
 

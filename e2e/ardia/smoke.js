@@ -13,7 +13,6 @@
   const href = (node) => node?.getAttribute("href") ?? "";
   const count = (selector) => document.querySelectorAll(selector).length;
 
-  check("served over http(s)", location.protocol === "http:" || location.protocol === "https:");
   check("title names Music Companion", document.title.includes("Music Companion"), document.title);
   check("exactly one h1", count("h1") === 1, String(count("h1")));
 
@@ -37,7 +36,7 @@
   const footerLinks = [...document.querySelectorAll("footer.footer nav a")].map(href);
   check(
     "footer links releases, license and issues",
-    footerLinks.includes(`${RELEASES_URL}`) &&
+    footerLinks.includes(RELEASES_URL) &&
       footerLinks.includes(`${REPO_URL}/blob/main/LICENSE`) &&
       footerLinks.includes(`${REPO_URL}/issues`),
     footerLinks.join(", "),

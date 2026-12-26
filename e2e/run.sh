@@ -29,8 +29,8 @@ cleanup() {
     kill "$SERVER_PID" 2>/dev/null || true
     wait "$SERVER_PID" 2>/dev/null || true
   fi
-  if [ "$MANAGE_SERVER" = 1 ] && command -v lsof >/dev/null 2>&1; then
-    lsof -ti tcp:"$PORT" 2>/dev/null | xargs kill 2>/dev/null || true
+  if [ -n "$SERVER_PID" ] && command -v lsof >/dev/null 2>&1; then
+    lsof -ti tcp:"$PORT" -sTCP:LISTEN 2>/dev/null | xargs kill 2>/dev/null || true
   fi
   if [ -n "$SERVER_LOG" ]; then
     rm -f "$SERVER_LOG"
@@ -54,11 +54,6 @@ if ! command -v curl >/dev/null 2>&1; then
   echo "curl is required to wait for the dev server." >&2
   exit 2
 fi
-if [ ! -f "$SMOKE" ]; then
-  echo "Missing $SMOKE." >&2
-  exit 1
-fi
-
 if server_up; then
   echo "Using the server already at $BASE_URL"
 elif [ "$MANAGE_SERVER" = 1 ]; then

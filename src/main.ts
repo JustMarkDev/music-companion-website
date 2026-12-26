@@ -11,14 +11,13 @@ import {
   siYoutubemusic,
 } from "simple-icons";
 import { mountDemo, setAppVersion } from "./demo";
+import { detectOS, type OS } from "./hotkeys";
 import { lang, t } from "./i18n";
 import { brandIcon, icons } from "./icons";
 
 const REPO_URL = "https://github.com/JustMarkDev/music-companion";
 const RELEASES_URL = `${REPO_URL}/releases/latest`;
 const RELEASE_API = "https://api.github.com/repos/JustMarkDev/music-companion/releases/latest";
-
-type OS = "windows" | "macos" | "linux";
 
 const DOWNLOADS: Record<OS, { name: string; asset: RegExp; ready: boolean }> = {
   windows: { name: "Windows", asset: /_x64-setup\.exe$/, ready: true },
@@ -27,13 +26,6 @@ const DOWNLOADS: Record<OS, { name: string; asset: RegExp; ready: boolean }> = {
 };
 
 const PLAYERS = [siSpotify, siApplemusic, siYoutubemusic, siSoundcloud, siTidal, siVlcmediaplayer];
-
-function detectOS(userAgent = navigator.userAgent): OS {
-  if (/android|iphone|ipad|ipod/i.test(userAgent)) return "windows";
-  if (/mac os x|macintosh/i.test(userAgent)) return "macos";
-  if (/linux|x11|cros/i.test(userAgent)) return "linux";
-  return "windows";
-}
 
 const os = detectOS();
 const download = DOWNLOADS[os];
@@ -122,7 +114,7 @@ function applyRelease(release: Release) {
   if (!download.ready || !asset) return;
   document.querySelectorAll<HTMLAnchorElement>("[data-download]").forEach((link) => {
     link.href = asset.browser_download_url;
-    link.title = `${asset.name}`;
+    link.title = asset.name;
   });
 }
 
